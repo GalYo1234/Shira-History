@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עונה 1 · פרק 1 – האולימפיאדה של היטלר</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#20242d; --line:#2c313c;
+    --text:#eef0f4; --muted:#9aa1ad; --accent:#e0a93b; --accent2:#f3c66b;
+    --ok:#3fb27f; --bad:#e2595b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Assistant","Heebo","Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  .top{position:sticky;top:0;background:var(--bg);padding:10px 0 12px;z-index:5}
+  .ep{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+  .bar{display:flex;gap:4px;margin-top:8px}
+  .bar span{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+  .bar span.done{background:var(--accent)}
+  .bar span.now{background:var(--accent2)}
+  .step{display:none;animation:fade .35s ease}
+  .step.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-size:34px;line-height:1.2;margin:8px 0 6px}
+  h2{font-size:24px;margin:4px 0 4px}
+  .time{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .hero{background:linear-gradient(160deg,#2a2112 0%,#181b22 55%);border-color:#3a3020;padding:28px 20px}
+  .muted{color:var(--muted)}
+  b,strong{color:#fff}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;
+    background:var(--accent);color:#1a1405;cursor:pointer;text-decoration:none}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+  .q{margin:18px 0 6px;font-weight:700}
+  .opt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt.ok{border-color:var(--ok);background:rgba(63,178,127,.15)}
+  .opt.bad{border-color:var(--bad);background:rgba(226,89,91,.15)}
+  .opt:disabled{cursor:default}
+  .fb{display:none;margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:var(--card2);font-size:16px}
+  .fb.show{display:block}
+  .vid{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:10px 0;border-radius:12px;
+    background:var(--card2);border:1px solid var(--line);color:var(--text);text-decoration:none}
+  .vid:hover{border-color:var(--accent)}
+  .play{flex:0 0 40px;height:40px;border-radius:50%;background:var(--accent);position:relative}
+  .play:after{content:"";position:absolute;top:12px;right:14px;border-style:solid;
+    border-width:8px 13px 8px 0;border-color:transparent #1a1405 transparent transparent}
+  .ladder{margin:12px 0}
+  .rung{padding:10px 14px;border-radius:10px;margin:6px 0;font-size:16px}
+  .r1{background:#3a3020;border:1px solid #6b5527;margin-left:0}
+  .r2{background:#262b35;border:1px solid #3a4150;margin-left:40px}
+  .r3{background:#3a1f22;border:1px solid #6b3034;margin-left:80px}
+  .chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--accent);
+    color:var(--accent2);font-size:15px;margin:4px 0 4px 6px}
+  .quote{border-right:4px solid var(--accent);padding:6px 14px;margin:12px 0;font-weight:700;font-size:20px}
+  label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+  label.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent)}
+  textarea,input[type=text]{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+  .lbl{font-size:15px;color:var(--accent2);margin:12px 0 4px;font-weight:700}
+  a{color:var(--accent2)}
+  .flip{perspective:1000px;height:190px;margin:14px 0;cursor:pointer}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .flip.on .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+  .front{background:var(--card2);border:1px solid var(--accent)}
+  .back{background:#2a2112;border:1px solid var(--accent);transform:rotateY(180deg)}
+  .small{font-size:14px;color:var(--muted);margin-top:8px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .pill{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);
+    color:var(--text);font:inherit;font-size:16px;cursor:pointer}
+  .pill.on{border-color:var(--accent);background:rgba(224,169,59,.18);color:#fff}
+  .score{font-size:44px;font-weight:800;color:var(--accent)}
+  .hidden{display:none}
+  @media (max-width:600px){
+    html,body{font-size:16px}
+    .wrap{padding:8px 10px 24px}
+    .top{padding:6px 0 8px}
+    h1{font-size:24px}
+    h2{font-size:20px}
+    .card{padding:14px;margin:10px 0}
+    .hero{padding:18px 14px}
+    .quote{font-size:17px}
+    .score{font-size:34px}
+    .flip{height:170px}
+    .r2{margin-left:20px}.r3{margin-left:40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="ep">עונה 1: השואה · פרק 1</div>
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <!-- 0: פתיחה -->
+  <section class="step show">
+    <div class="card hero">
+      <div class="ep">עונה 1 · פרק 1</div>
+      <h1>האולימפיאדה של היטלר</h1>
+      <div class="muted">מה הנאצים האמינו? תורת הגזע</div>
+      <p>הפרק הזה הוא הבסיס לכל מה שיבוא אחר כך: איך הנאצים ראו את העולם, ולמה היהודים היו במרכז.</p>
+      <div class="time">20 דקות · 5 חלקים · חומר: סעיף 2.1 בערכה</div>
+      <button class="btn" onclick="go(1)">מתחילים</button>
+      <button class="btn ghost" id="fullBtn" onclick="openFull()" style="margin-right:8px">פתחי במסך מלא</button>
+    </div>
+  </section>
+
+  <!-- 1: חימום -->
+  <section class="step">
+    <h2>חימום</h2>
+    <div class="time">3 דקות · בלי לחפש. לא יודעת? תנחשי.</div>
+    <div class="card" id="warm"></div>
+    <div class="nav"><button class="btn ghost" onclick="go(0)">חזרה</button><button class="btn" id="warmNext" onclick="go(2)" disabled>הבא</button></div>
+  </section>
+
+  <!-- 2: הסיפור -->
+  <section class="step">
+    <h2>ברלין, קיץ 1936</h2>
+    <div class="time">4 דקות</div>
+    <div class="card">
+      <p>בקיץ 1936 אירחה ברלין את האולימפיאדה. היטלר רצה להפוך את המשחקים להוכחה שה"גזע הארי" – הגרמנים – עדיף על כולם. שלטים נגד יהודים הוסרו מהרחובות לכמה שבועות, כדי שהתיירים לא יראו אותם.</p>
+      <p>ואז עלה למסלול <b>ג'סי אוונס</b>, אתלט אמריקאי שחור, וזכה בארבע מדליות זהב. לפי התאוריה הנאצית, זה לא היה אמור לקרות. אחד האתלטים הגרמנים שהתחרו בו אפילו הפך לחבר שלו.</p>
+      <p>אבל מאחורי הקלעים, היהודים בגרמניה כבר איבדו את אזרחותם שנה קודם. השלטים חזרו מיד כשהאולימפיאדה נגמרה.</p>
+    </div>
+    <div class="lbl">צילומים אמיתיים מ-1936</div>
+    <a class="vid" href="https://encyclopedia.ushmm.org/content/en/film/olympic-games-in-berlin" target="_blank" rel="noopener">
+      <span class="play"></span><span><b>האולימפיאדה בברלין</b><br><span class="muted">האווירה שהנאצים רצו שהעולם יראה</span></span></a>
+    <a class="vid" href="https://encyclopedia.ushmm.org/content/en/film/100-meter-race-at-the-olympic-games-in-berlin-1936" target="_blank" rel="noopener">
+      <span class="play"></span><span><b>ג'סי אוונס מנצח בריצת 100 מטר</b><br><span class="muted">קטע אילם</span></span></a>
+    <div class="card"><b>שאלה לחשוב עליה:</b> מה זה בכלל "גזע", לפי הנאצים? ולמה זה היה כל כך חשוב להם?</div>
+    <div class="nav"><button class="btn ghost" onclick="go(1)">חזרה</button><button class="btn" onclick="go(3)">הבא</button></div>
+  </section>
+
+  <!-- 3: החומר -->
+  <section class="step">
+    <h2>מה הנאצים האמינו</h2>
+    <div class="time">5 דקות</div>
+    <div class="card">
+      <p><b>1. תפיסת עולם שמסבירה הכול.</b> האידיאולוגיה הנאצית טענה שיש לה תשובה לכל דבר: למה גרמניה במצב רע, מי אשם, ואיך בונים "סדר חדש". לכן קוראים לה <b>אידיאולוגיה טוטלית</b>.</p>
+    </div>
+    <div class="card">
+      <p><b>2. סולם הגזעים.</b> סולם קבוע – אי אפשר לעבור בו משלב לשלב:</p>
+      <div class="ladder">
+        <div class="rung r1"><b>למעלה:</b> הגזע הארי – "יוצרי התרבות"</div>
+        <div class="rung r2"><b>באמצע:</b> הסלבים (פולנים, רוסים) – "משמשי התרבות"</div>
+        <div class="rung r3"><b>למטה:</b> היהודים – "הורסי התרבות", טפיל שמסכן את כולם</div>
+      </div>
+      <p>לזה נוסף <b>הדרוויניזם החברתי</b>: הרעיון שגזעים נמצאים במאבק הישרדות, כמו בטבע, ורק החזק שורד.</p>
+    </div>
+    <div class="card">
+      <p><b>3. אנטישמיות מסוג חדש.</b> שנאת יהודים הייתה קיימת הרבה לפני הנאצים. ההבדל: קודם היהודי נתפס כמי שמחזיק בדת אחרת, ואפשר היה להמיר דת. אצל הנאצים היהדות היא "ביולוגיה", בדם. לכן <b>אי אפשר להפסיק להיות יהודי</b>.</p>
+    </div>
+    <div class="card">
+      <p><b>4. למה זה קריטי.</b> לפי הנאצים, ה"סדר החדש" יתממש רק אם ימצאו "פתרון מוחלט" ל"שאלה היהודית". כלומר, הפגיעה ביהודים הייתה בלב התוכנית, לא בשוליים.</p>
+    </div>
+    <div class="card">
+      <div><b>תאריך עוגן:</b> 1933 – הנאצים עולים לשלטון בגרמניה</div>
+      <div style="margin-top:8px"><b>מושגים לבחינה:</b><br>
+        <span class="chip">אידיאולוגיה טוטלית</span><span class="chip">תורת הגזע</span><span class="chip">אנטישמיות גזעית</span></div>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="go(2)">חזרה</button><button class="btn" onclick="go(4)">הבא</button></div>
+  </section>
+
+  <!-- 4: תורך להסביר -->
+  <section class="step">
+    <h2>תורך להסביר</h2>
+    <div class="time">4 דקות · בלי להסתכל בחומר</div>
+    <div class="card">
+      <p>תסבירי במילים שלך, לחברה שלא למדה היסטוריה:</p>
+      <div class="quote">מה ההבדל בין שנאת יהודים "רגילה" לבין האנטישמיות של הנאצים?</div>
+      <p class="muted">בקול, בהקלטה קולית, או כאילו את מצלמת סרטון של דקה.</p>
+    </div>
+    <div class="card">
+      <b>עכשיו בדקי – אמרת ש...</b>
+      <label class="chk"><input type="checkbox" class="ex"> לפי הנאצים יהדות היא "גזע", ולא דת</label>
+      <label class="chk"><input type="checkbox" class="ex"> לכן אי אפשר להפסיק להיות יהודי, גם אם ממירים דת</label>
+      <label class="chk"><input type="checkbox" class="ex"> היהודים נמצאים בתחתית סולם הגזעים</label>
+      <p class="small">חסר משהו? <a href="#" onclick="go(3);return false;">חזרי לחומר</a> וקראי שוב רק את החלק הזה.</p>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="go(3)">חזרה</button><button class="btn" onclick="go(5)">הבא</button></div>
+  </section>
+
+  <!-- 5: ספר פתוח + כרטיסייה -->
+  <section class="step">
+    <h2>ספר פתוח</h2>
+    <div class="time">4 דקות · ככה זה בבגרות: החומר פתוח, ומחפשים מהר</div>
+    <div class="card">
+      <div class="quote">הסבירי מדוע, לפי האידיאולוגיה הנאצית, יהודי שהמיר את דתו לנצרות נשאר יהודי.</div>
+      <p class="small">רמז: פתחי את <a href="https://docs.google.com/document/d/12ICGBA2pr5lJn94U_FGE52UuKygTK5uyRsER3Sbq2pw/edit" target="_blank" rel="noopener">הערכה</a>, סעיף 2.1, וחפשי את הפסקה "מרכזיות האנטישמיות הנאצית".</p>
+      <div class="lbl">טענה – מה התשובה בקצרה</div><input type="text" id="a1">
+      <div class="lbl">נימוק – למה</div><input type="text" id="a2">
+      <div class="lbl">ביסוס – מושג או משפט מהחומר, במילים שלך</div><input type="text" id="a3">
+      <div style="margin-top:14px"><button class="btn ghost" id="showModel" onclick="showModel()">הצג תשובה לדוגמה</button></div>
+      <div id="model" class="fb">
+        <b>טענה:</b> לפי הנאצים, המרת דת לא שינתה את היותו של אדם יהודי.<br>
+        <b>נימוק:</b> האנטישמיות הנאצית הייתה גזעית: היהדות נתפסה כתכונה ביולוגית ותורשתית, ולא כדת שאפשר לעזוב.<br>
+        <b>ביסוס:</b> בערכה נכתב שהנאצים העצימו את האנטישמיות המסורתית "לממד ביולוגי-גזעי".
+      </div>
+    </div>
+    <div class="lbl">כרטיסייה – נסי לענות בראש, ואז לחצי עליה</div>
+    <div class="flip" id="flip" onclick="this.classList.add('on');document.getElementById('rate').classList.remove('hidden')">
+      <div class="flip-in">
+        <div class="face front"><b style="font-size:20px">איפה עמדו היהודים בסולם הגזעים הנאצי, ואיך הנאצים כינו אותם?</b><div class="small">לחצי להפוך</div></div>
+        <div class="face back"><b style="font-size:20px">בתחתית הסולם</b><div>"הורסי התרבות" – טפיל שמסכן את האנושות</div></div>
+      </div>
+    </div>
+    <div id="rate" class="hidden">
+      <div class="pills" id="cardRate">
+        <button class="pill" data-v="ידעתי">ידעתי</button>
+        <button class="pill" data-v="חצי">חצי</button>
+        <button class="pill" data-v="לא ידעתי">לא ידעתי</button>
+      </div>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="go(4)">חזרה</button><button class="btn" onclick="go(6)">הבא</button></div>
+  </section>
+
+  <!-- 6: משוב -->
+  <section class="step">
+    <h2>משוב – דקה אחת</h2>
+    <div class="time">השיעורים הבאים ייבנו לפי מה שתכתבי. מותר לגמרי לכתוב "היה משעמם".</div>
+    <div class="card">
+      <div class="lbl">כמה הפרק היה מעניין?</div>
+      <div class="pills" data-single="1" id="fInterest">
+        <button class="pill" data-v="1">1</button><button class="pill" data-v="2">2</button><button class="pill" data-v="3">3</button><button class="pill" data-v="4">4</button><button class="pill" data-v="5">5</button>
+      </div>
+      <div class="small">1 = משעמם · 5 = מעניין</div>
+      <div class="lbl">האורך</div>
+      <div class="pills" data-single="1" id="fLen">
+        <button class="pill" data-v="קצר מדי">קצר מדי</button><button class="pill" data-v="בדיוק">בדיוק</button><button class="pill" data-v="ארוך מדי">ארוך מדי</button>
+      </div>
+      <div class="lbl">מה היה הכי טוב? (אפשר כמה)</div>
+      <div class="pills" id="fBest">
+        <button class="pill" data-v="החימום">החימום</button><button class="pill" data-v="הסיפור">הסיפור</button><button class="pill" data-v="הסרטונים">הסרטונים</button><button class="pill" data-v="החומר">החומר</button><button class="pill" data-v="להסביר במילים שלי">להסביר במילים שלי</button><button class="pill" data-v="ספר פתוח">ספר פתוח</button><button class="pill" data-v="הכרטיסייה">הכרטיסייה</button>
+      </div>
+      <div class="lbl">מה היה משעמם או לא ברור? (לא חובה)</div>
+      <textarea id="fBoring" rows="2"></textarea>
+      <div class="lbl">מה היה מגניב אותך יותר? (אפשר כמה)</div>
+      <div class="pills" id="fCool">
+        <button class="pill" data-v="סדרה עם עונות ופרקים">סדרה עם עונות ופרקים</button><button class="pill" data-v="ציר זמן שנדלק בכל פרק">ציר זמן שנדלק בכל פרק</button><button class="pill" data-v="פרס שאני בוחרת כל 6 פרקים">פרס שאני בוחרת כל 6 פרקים</button><button class="pill" data-v="לא צריך, טוב ככה">לא צריך, טוב ככה</button>
+      </div>
+      <div class="lbl">משהו שאת רוצה להגיד לאמא? (לא חובה)</div>
+      <textarea id="fMom" rows="2"></textarea>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="go(5)">חזרה</button><button class="btn" onclick="go(7)">סיום</button></div>
+  </section>
+
+  <!-- 7: סיום -->
+  <section class="step">
+    <div class="card hero" style="text-align:center">
+      <div class="ep">פרק 1 · הושלם</div>
+      <h1>סיימת את הפרק הראשון</h1>
+      <div class="muted">בחימום:</div>
+      <div class="score" id="finalScore">0/3</div>
+      <p>הפרק הבא: <b>1933 – איך הופכים דמוקרטיה לדיקטטורה</b></p>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener" onclick="buildWA()">שלחי לאמא בוואטסאפ</a>
+      <p class="small">ההודעה נפתחת עם הסיכום כבר כתוב. רק לבחור את אמא וללחוץ שליחה.</p>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="go(6)">חזרה</button><span></span></div>
+  </section>
+
+</div>
+
+<script>
+  var steps = document.querySelectorAll('.step');
+  var bar = document.getElementById('bar');
+  var cur = 0;
+  for (var i = 1; i < steps.length; i++) { bar.appendChild(document.createElement('span')); }
+
+  function go(n){
+    steps[cur].classList.remove('show');
+    cur = n;
+    steps[cur].classList.add('show');
+    var s = bar.children;
+    for (var i = 0; i < s.length; i++) {
+      s[i].className = (i + 1 < cur) ? 'done' : (i + 1 === cur ? 'now' : '');
+    }
+    if (n === 7) document.getElementById('finalScore').textContent = warmScore + '/3';
+    window.scrollTo(0, 0);
+  }
+
+  // מסך מלא: פותח את הדף עצמו בלשונית חדשה (כשהוא מוטמע במסגרת)
+  var inFrame = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
+  if (!inFrame) document.getElementById('fullBtn').style.display = 'none';
+  function openFull(){
+    var w = null;
+    if (/^https?:/.test(location.href)) { w = window.open(location.href, '_blank'); }
+    if (!w) {
+      try {
+        var html = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+        var url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+        w = window.open(url, '_blank');
+      } catch(e) {}
+    }
+  }
+
+  // חימום
+  var warmQs = [
+    {q:'מי עמד בראש גרמניה הנאצית?', o:['אדולף היטלר','יוזף גבלס','בניטו מוסוליני','יוסף סטלין'], a:0,
+     f:'היטלר היה המנהיג ("הפיהרר"). גבלס היה שר התעמולה שלו – נפגוש אותו בפרק 4.'},
+    {q:'באיזו שנה עלו הנאצים לשלטון?', o:['1918','1933','1939','1945'], a:1,
+     f:'1933. 1918 היא סוף מלחמת העולם הראשונה, 1939 תחילת השנייה, ו-1945 סופה.'},
+    {q:'מה פירוש המילה "אנטישמיות"?', o:['שנאת יהודים','התנגדות למלחמה','התנגדות לשלטון רודני','תנועה של שוויון בין עמים'], a:0,
+     f:'נכון – שנאת יהודים. היום נראה מה היה מיוחד באנטישמיות של הנאצים.'}
+  ];
+  var warmScore = 0, warmDone = 0;
+  var warm = document.getElementById('warm');
+  warmQs.forEach(function(item, qi){
+    var q = document.createElement('div'); q.className = 'q'; q.textContent = (qi + 1) + '. ' + item.q; warm.appendChild(q);
+    var btns = [];
+    item.o.forEach(function(txt, oi){
+      var b = document.createElement('button'); b.className = 'opt'; b.textContent = txt;
+      b.onclick = function(){
+        btns.forEach(function(x){ x.disabled = true; });
+        if (oi === item.a) { b.classList.add('ok'); warmScore++; fb.innerHTML = '<b>נכון!</b> ' + item.f; }
+        else { b.classList.add('bad'); btns[item.a].classList.add('ok'); fb.innerHTML = '<b>לא נורא.</b> ' + item.f; }
+        fb.classList.add('show');
+        warmDone++;
+        if (warmDone === warmQs.length) document.getElementById('warmNext').disabled = false;
+      };
+      btns.push(b); warm.appendChild(b);
+    });
+    var fb = document.createElement('div'); fb.className = 'fb'; warm.appendChild(fb);
+  });
+
+  // תשובה לדוגמה – רק אחרי שניסתה
+  var modelHTML = document.getElementById('model').innerHTML;
+  function showModel(){
+    var m = document.getElementById('model');
+    var typed = ['a1','a2','a3'].some(function(id){ return document.getElementById(id).value.trim().length > 0; });
+    m.innerHTML = typed ? modelHTML : 'קודם נסי לכתוב משהו – אפילו משפט אחד. אחר כך תראי את הדוגמה.';
+    m.classList.add('show');
+  }
+
+  // כפתורי בחירה
+  document.querySelectorAll('.pills').forEach(function(group){
+    var single = group.getAttribute('data-single') || group.id === 'cardRate';
+    group.querySelectorAll('.pill').forEach(function(p){
+      p.onclick = function(){
+        if (single) group.querySelectorAll('.pill').forEach(function(x){ x.classList.remove('on'); });
+        p.classList.toggle('on', single ? true : !p.classList.contains('on'));
+      };
+    });
+  });
+  function picked(id){
+    return Array.prototype.map.call(document.querySelectorAll('#' + id + ' .pill.on'), function(p){ return p.getAttribute('data-v'); }).join(', ') || '-';
+  }
+  function val(id){ var v = document.getElementById(id).value.trim(); return v || '-'; }
+
+  // וואטסאפ
+  function buildWA(){
+    var checks = document.querySelectorAll('.ex:checked').length;
+    var msg =
+      'היסטוריה – פרק 1 הושלם ✅\n' +
+      'חימום: ' + warmScore + '/3\n' +
+      'הסבר במילים שלי: ' + checks + '/3 נקודות\n' +
+      'כרטיסייה: ' + picked('cardRate') + '\n\n' +
+      'ספר פתוח:\n' +
+      'טענה: ' + val('a1') + '\n' +
+      'נימוק: ' + val('a2') + '\n' +
+      'ביסוס: ' + val('a3') + '\n\n' +
+      'משוב:\n' +
+      'עניין: ' + picked('fInterest') + '/5\n' +
+      'אורך: ' + picked('fLen') + '\n' +
+      'הכי טוב: ' + picked('fBest') + '\n' +
+      'משעמם/לא ברור: ' + val('fBoring') + '\n' +
+      'מה יגניב אותי: ' + picked('fCool') + '\n' +
+      'לאמא: ' + val('fMom');
+    document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+</script>
+</body>
+</html>
